@@ -1,0 +1,4 @@
+terraform import module.mstr.aws_security_group.EFSSecurityGroup sg-016335c053d502365
+terraform import module.mstr.aws_security_group.PlatformELBSGCustomer sg-0486b33f0be18981b
+terraform import module.mstr.aws_security_group.PlatformInstanceSG sg-0126866a06716a724
+terraform import module.mstr.aws_security_group.RDSInstanceSG sg-09c36a202f8dd423f

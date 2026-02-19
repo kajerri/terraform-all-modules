@@ -1,0 +1,44 @@
+resource "aws_security_group" "RDSInstanceSG" {
+  name        = var.RDSInstanceSG.name
+  description = var.RDSInstanceSG.description
+  vpc_id      = data.aws_vpc.selected.id
+
+  tags = {
+    Name      = var.RDSInstanceSG.name
+    Use       = "MSTR"
+    ManagedBy = "Terraform"
+  }
+}
+
+resource "aws_security_group_rule" "RDSInstanceSG-mstr-ingress" {
+  type                     = "ingress"
+  from_port                = 5432
+  to_port                  = 5432
+  protocol                 = "tcp"
+  security_group_id        = aws_security_group.RDSInstanceSG.id
+  source_security_group_id = aws_security_group.PlatformInstanceSG.id
+  description              = "mstr to rds"
+}
+
+resource "aws_security_group_rule" "RDSInstanceSG-workspaces" {
+  count             = var.workspaces_enabled ? 1 : 0
+  type              = "ingress"
+  from_port         = 5432
+  to_port           = 5432
+  protocol          = "tcp"
+  cidr_blocks       = var.workspace_cidr_block
+  security_group_id = aws_security_group.RDSInstanceSG.id
+  description       = "workspaces"
+}
+
+resource "aws_security_group_rule" "RDSInstanceSG-egress" {
+  type              = "egress"
+  from_port         = 0
+  to_port           = 0
+  protocol          = "-1"
+  cidr_blocks       = ["0.0.0.0/0"]
+  security_group_id = aws_security_group.RDSInstanceSG.id
+  description       = "default egress"
+}
+
+

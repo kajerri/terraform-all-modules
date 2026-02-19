@@ -1,0 +1,39 @@
+resource "aws_security_group" "EFSSecurityGroup" {
+  name        = var.EFSSecurityGroup.name
+  description = var.EFSSecurityGroup.description
+  vpc_id      = data.aws_vpc.selected.id
+
+  ingress {
+    from_port = 2049
+    to_port   = 2049
+    protocol  = "udp"
+    self      = true
+  }
+
+  ingress {
+    from_port = 2049
+    to_port   = 2049
+    protocol  = "tcp"
+    self      = true
+  }
+
+  ingress {
+    from_port       = 2049
+    to_port         = 2049
+    protocol        = "tcp"
+    security_groups = ["${aws_security_group.PlatformInstanceSG.id}"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["127.0.0.1/32"]
+  }
+
+  tags = {
+    Name      = var.EFSSecurityGroup.name
+    Use       = "MSTR"
+    ManagedBy = "Terraform"
+  }
+}

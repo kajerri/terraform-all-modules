@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?><md:EntityDescriptor entityID="http://www.okta.com/exkmvd20vebWiDHaQ2p7" xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"><md:IDPSSODescriptor WantAuthnRequestsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"><md:KeyDescriptor use="signing"><ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:X509Data><ds:X509Certificate>MIIDpjCCAo6gAwIBAgIGAYixD/GJMA0GCSqGSIb3DQEBCwUAMIGTMQswCQYDVQQGEwJVUzETMBEG
+A1UECAwKQ2FsaWZvcm5pYTEWMBQGA1UEBwwNU2FuIEZyYW5jaXNjbzENMAsGA1UECgwET2t0YTEU
+MBIGA1UECwwLU1NPUHJvdmlkZXIxFDASBgNVBAMMC3QydGVjaGdyb3VwMRwwGgYJKoZIhvcNAQkB
+Fg1pbmZvQG9rdGEuY29tMB4XDTIzMDYxMjE5MjIxMloXDTMzMDYxMjE5MjMxMVowgZMxCzAJBgNV
+BAYTAlVTMRMwEQYDVQQIDApDYWxpZm9ybmlhMRYwFAYDVQQHDA1TYW4gRnJhbmNpc2NvMQ0wCwYD
+VQQKDARPa3RhMRQwEgYDVQQLDAtTU09Qcm92aWRlcjEUMBIGA1UEAwwLdDJ0ZWNoZ3JvdXAxHDAa
+BgkqhkiG9w0BCQEWDWluZm9Ab2t0YS5jb20wggEiMA0GCSqGSIb3DQEBAQUAA4IBDwAwggEKAoIB
+AQCxtWyiXjniPXdm90RhC3YGXNSzIKYSIldmNB23ULt3ElewQ7NZitoEe7H2kH2qx7ve+uhuNToO
+tTH/m6GFrHZnYT2zXkObpEiNUZIqZFhjTaHOPYQEuNDJ59WpxKd7hB/+5oeG9it3Fqw2pwaOyVQD
++YImwpZbc+aLgbfd9T1sIi2Tsod6q+fLOI+9KcTmt/b8R/wYvKxcBHVYiehumvIkRriouyFJBQOl
+cMI62BYjjSNN/o/8saD85mUItnnKJEbyAtNHQn5FbFj+msXUx/aL9CPYoXM1YXL9B8L8WlbNwgD7
+sqBgRn8OScToXDEI2/JEidj633wtkeC0W6jlNENjAgMBAAEwDQYJKoZIhvcNAQELBQADggEBAA3g
+tsbXPP3GOM2rayva5By37HkPo6m378KiHGtgENuxWh02LGT2KJ+5REn50MEsGefbhvwI2oJQF9IF
+3OR38PSd2oQefYvlZiA+3h4kKV6OaW8rh6AyV7M1v1DJeWLuXJE2KpkhUz6LDtTKwBcDOStJKoZY
+fqLPzMiBz7dYBUkI7N98llkWK1o5YJRxEZinAXeOAPSAgPDiadXm1UBMcytM8ghdf+gCx2AJhXr1
+lqJIuuNPf6L9d2opK2XsR8xnilEPmSQJY+q3eskrGuqisgWDcCRgNB2ogjAzSYK5S9kgg2JVhOrp
+9M6gZsHDhWFW1udSy7Klf90Kn5yoSV2y9JA=</ds:X509Certificate></ds:X509Data></ds:KeyInfo></md:KeyDescriptor><md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified</md:NameIDFormat><md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST" Location="https://t2techgroup.okta.com/app/t2techgroup_successkpi_1/exkmvd20vebWiDHaQ2p7/sso/saml"/><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://t2techgroup.okta.com/app/t2techgroup_successkpi_1/exkmvd20vebWiDHaQ2p7/sso/saml"/></md:IDPSSODescriptor></md:EntityDescriptor>

@@ -1,0 +1,39 @@
+openapi: "3.0.1"
+info:
+  title: "wallboard-reports-api"
+  description: "Wallboard reports API Gateway"
+  version: "1.0.0"
+
+paths:
+  /{proxy+}:
+    x-amazon-apigateway-any-method:
+      parameters:
+      - name: "proxy"
+        in: "path"
+        required: true
+        schema:
+          type: "string"
+      responses:
+        "200":
+          description: "200 response"
+          content: {}
+        "204":
+          description: "204 response"
+          content: {}
+      x-amazon-apigateway-integration:
+        type: "http"
+        httpMethod: "POST"
+        uri: "https://insights.na2.successkpi.net/AnalyticsLibrary/api/auth/login"
+        responses:
+          "2\\d\\d":
+            statusCode: "200"
+        requestParameters:
+          integration.request.path.proxy: "method.request.path.proxy"
+        requestTemplates:
+          application/json: "#set($inputRoot = $input.path('$'))\n{\n  \"username\"\
+            \ : \"be48f574-afc0-4a3c-a026-af31695981a0\",\n  \"password\" : \"\"
+            ,\n  \"loginMode\": \"1\"\n\n}\n"
+        passthroughBehavior: "when_no_templates"
+        cacheNamespace: "dpywtu"
+        cacheKeyParameters:
+        - "method.request.path.proxy"

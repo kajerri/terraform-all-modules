@@ -1,0 +1,116 @@
+resource "aws_security_group" "PlatformInstanceSG" {
+  name        = var.PlatformInstanceSG.name
+  description = var.PlatformInstanceSG.description
+  vpc_id      = data.aws_vpc.selected.id
+
+  ingress {
+    from_port = 2181
+    to_port   = 2181
+    protocol  = "tcp"
+    self      = true
+  }
+  ingress {
+    from_port = 2888
+    to_port   = 2888
+    protocol  = "tcp"
+    self      = true
+  }
+
+  ingress {
+    from_port = 3000
+    to_port   = 3000
+    protocol  = "tcp"
+    self      = true
+  }
+  ingress {
+    from_port = 3888
+    to_port   = 3888
+    protocol  = "tcp"
+    self      = true
+  }
+  ingress {
+    from_port = 9092
+    to_port   = 9092
+    protocol  = "tcp"
+    self      = true
+  }
+  ingress {
+    from_port = 34952
+    to_port   = 34952
+    protocol  = "tcp"
+    self      = true
+  }
+  ingress {
+    from_port = 34962
+    to_port   = 34962
+    protocol  = "tcp"
+    self      = true
+  }
+  ingress {
+    from_port = 0
+    to_port   = 0
+    protocol  = "-1"
+    self      = true
+  }
+  ingress {
+    from_port       = 3000
+    to_port         = 3000
+    protocol        = "tcp"
+    security_groups = ["${aws_security_group.PlatformELBSGCustomer.id}"]
+  }
+  ingress {
+    from_port       = 8443
+    to_port         = 8443
+    protocol        = "tcp"
+    security_groups = ["${aws_security_group.PlatformELBSGCustomer.id}"]
+  }
+  ingress {
+    from_port   = 80
+    to_port     = 80
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  ingress {
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  ingress {
+    from_port   = 10050
+    to_port     = 10050
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  ingress {
+    from_port   = 10050
+    to_port     = 10050
+    protocol    = "udp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  ingress {
+    from_port   = 10051
+    to_port     = 10051
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+  ingress {
+    from_port   = 34952
+    to_port     = 34952
+    protocol    = "tcp"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  egress {
+    from_port   = 0
+    to_port     = 0
+    protocol    = "-1"
+    cidr_blocks = ["0.0.0.0/0"]
+  }
+
+  tags = {
+    Name      = var.PlatformInstanceSG.name
+    Use       = "MSTR"
+    ManagedBy = "Terraform"
+  }
+}
